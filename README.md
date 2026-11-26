@@ -69,10 +69,16 @@ foi escrito e validado contra os filtros `Upscale`, `SuperRes` e
 
 ## Instalação da extensão
 
-Copie esta pasta para:
+Clone ou copie para a pasta `custom_nodes` do seu ComfyUI:
 
 ```text
-C:\Users\dione\Downloads\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler
+# ComfyUI Portable (Windows)
+ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler
+
+# ComfyUI padrão
+%USERPROFILE%\AppData\Local\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler
+# ou
+~/ComfyUI/custom_nodes/ComfyUI-Maxine-Upscaler
 ```
 
 Reinicie o ComfyUI. Os três nós aparecem em **NVIDIA Maxine**.
@@ -91,7 +97,7 @@ Ordem de descoberta:
 4. `C:\Program Files\NVIDIA Corporation\NVIDIA Video Effects`;
 5. pastas `sdk` e `third_party\maxine` dentro da extensão.
 
-Exemplo de `config.json`:
+Exemplo de `config.json` (caminho padrão do instalador público 0.7.6):
 
 ```json
 {
@@ -101,6 +107,8 @@ Exemplo de `config.json`:
   "log_level": "info"
 }
 ```
+
+> **Nota:** o instalador público usa esse caminho exato. Se instalou em outro local, ajuste `sdk_root` ou defina a variável de ambiente `MAXINE_SDK_ROOT`.
 
 | Campo | Padrão | Função |
 | --- | --- | --- |
@@ -143,11 +151,14 @@ modo 0. O mínimo real e o comportamento em retrato ainda serão medidos.
 
 ## Testes e validação
 
+Execute a partir da raiz do repo clonado (dentro de `ComfyUI/custom_nodes/ComfyUI-Maxine-Upscaler`):
+
 ```powershell
-C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe -m unittest discover -s tests -v
-C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe scripts/smoke_test.py --all --width 320 --height 180
-C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe scripts/node_smoke_test.py
-C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe scripts/probe_runtime.py
+# Se usa ComfyUI Portable, o Python está em ../python_embeded/python.exe
+..\..\python_embeded\python.exe -m unittest discover -s tests -v
+..\..\python_embeded\python.exe scripts\smoke_test.py --all --width 320 --height 180
+..\..\python_embeded\python.exe scripts\node_smoke_test.py
+..\..\python_embeded\python.exe scripts\probe_runtime.py
 ```
 
 `smoke_test.py` executa os três filtros de verdade e grava JSON + PNG em
@@ -159,9 +170,9 @@ ArtifactReduction.
 ## Benchmark
 
 ```powershell
-C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe scripts\benchmark.py `
+..\..\python_embeded\python.exe scripts\benchmark.py `
   --width 1280 --height 720 --repeats 3 `
-  --real-esrgan-model "C:\Users\dione\Downloads\ComfyUI_windows_portable\ComfyUI\models\upscale_models\RealESRGAN_x2.pth"
+  --real-esrgan-model "..\..\ComfyUI\models\upscale_models\RealESRGAN_x2.pth"
 ```
 
 Compara `MaxineFastUpscale` e `MaxineSuperResolution` com o mesmo tensor CPU

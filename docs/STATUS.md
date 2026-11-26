@@ -26,8 +26,8 @@ contra Real-ESRGAN executado com 3 repetições e mediana.
 
 ## Evidência de testes unitários
 
-- Python: `C:\Users\dione\Downloads\ComfyUI_windows_portable\python_embeded\python.exe`.
-- Comando: `python.exe -m unittest discover -s tests -v`.
+- Python: `python_embeded\python.exe` (relativo à raiz do ComfyUI Portable) ou `python` no PATH.
+- Comando: `python -m unittest discover -s tests -v` (execute na raiz do repo).
 - Resultado: **43 testes, OK, 3 skips, 0 falhas, 0 erros**, em 0.049 s.
 - Os três skips são os testes do caminho "SDK ausente", incompatíveis com o
   runtime instalado.
@@ -93,9 +93,17 @@ Evidência completa: `reports/benchmark-20261125-153935.json/.csv/.md`.
 
 ## Instalação no ComfyUI
 
-Versão final sincronizada para:
+Versão final sincronizada para a pasta `custom_nodes` do ComfyUI:
 
-`C:\Users\dione\Downloads\ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler`
+```text
+# ComfyUI Portable (Windows)
+ComfyUI_windows_portable\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler
+
+# ComfyUI padrão
+%USERPROFILE%\AppData\Local\ComfyUI\custom_nodes\ComfyUI-Maxine-Upscaler
+# ou
+~/ComfyUI/custom_nodes/ComfyUI-Maxine-Upscaler
+```
 
 Import executado pelo loader real, os três nós aparecem na categoria
 **NVIDIA Maxine** em `/object_info`. 43 testes unitários e 3 smoke tests de nó

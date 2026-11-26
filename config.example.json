@@ -4,3 +4,5 @@
   "max_cached_sessions": 1,
   "log_level": "info"
 }
+```
+> **Nota:** caminho padrão do instalador público 0.7.6 (Ampere). Se instalou em outro local, ajuste ou defina a variável de ambiente `MAXINE_SDK_ROOT`. O backend também procura em `NV_VIDEO_EFFECTS_PATH` e pastas `sdk`/`third_party/maxine` dentro da extensão.
