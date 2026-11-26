@@ -1,0 +1,22 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    }
+  },
+  "2": {
+    "class_type": "MaxineArtifactReduction",
+    "inputs": {
+      "image": ["1", 0],
+      "mode": "0"
+    }
+  },
+  "3": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": ["2", 0],
+      "filename_prefix": "maxine_artifact_reduction"
+    }
+  }
+}

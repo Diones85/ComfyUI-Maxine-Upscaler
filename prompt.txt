@@ -1,0 +1,7 @@
+Leia integralmente o arquivo INSTRUCOES-COMFYUI-MAXINE-UPSCALER.md e utilize-o como especificação principal do projeto.
+
+Implemente todos os requisitos seguindo as etapas de desenvolvimento, consultando a documentação oficial da NVIDIA e do ComfyUI.
+
+Comece pelo diagnóstico do meu ambiente e desenvolva uma versão funcional do Custom Node. Execute os testes necessários e compare o desempenho com o Real-ESRGAN.
+
+Não se limite ao planejamento. Desenvolva o código, compile, teste e documente a instalação, respeitando as permissões concedidas.

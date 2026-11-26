@@ -1,0 +1,6 @@
+{
+  "sdk_root": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Video Effects",
+  "gpu_device": 0,
+  "max_cached_sessions": 1,
+  "log_level": "info"
+}

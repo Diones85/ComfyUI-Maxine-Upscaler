@@ -1,0 +1,30 @@
+# Local configuration and secrets
+config.local.json
+*.local.json
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# NVIDIA redistributable installers (hundreds of MB, not redistributed)
+downloads/
+
+# Generated reports and test artifacts
+reports/
+*.log
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ComfyUI custom nodes (if this repo is cloned inside custom_nodes)
+# Do not ignore the package itself, only local config
